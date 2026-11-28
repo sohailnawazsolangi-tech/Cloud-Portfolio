@@ -1,0 +1,152 @@
+/* ========== 1. VARIABLES ========== */
+:root{
+  --bg:#050816; --bg2:#0a1128; --text:#e6ebf7; --muted:#a3aec9;
+  --blue:#3b82f6; --cyan:#22d3ee; --purple:#8b5cf6;
+  --grad:linear-gradient(120deg,var(--blue),var(--cyan) 50%,var(--purple));
+  --glass:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --r:16px; --shadow:0 10px 35px rgba(0,0,0,.45);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+
+/* ========== 2. BASE ========== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.7;color:var(--text);
+  background:radial-gradient(circle at 15% 0%,#14224f 0,transparent 40%),radial-gradient(circle at 90% 30%,#2a1559 0,transparent 35%),var(--bg);
+  background-attachment:fixed}
+a{color:var(--cyan)}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.5rem}
+h3{font-size:1.2rem}
+p{margin:0 0 1rem}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.container{width:min(1140px,92%);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:#fff;color:#000;padding:.5rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+.muted{color:var(--muted)} .small{font-size:.9rem} .center{text-align:center}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:1.5rem}
+
+/* ========== 3. NAVIGATION ========== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(5,8,22,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;flex-wrap:wrap;gap:.1rem;justify-content:flex-end}
+.menu a{display:block;padding:.4rem .6rem;border-radius:8px;color:var(--text);text-decoration:none;font-size:.92rem;transition:background .25s,color .25s}
+.menu a:hover{background:var(--glass);color:var(--cyan)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.burger{display:none;cursor:pointer;padding:10px}
+.burger span{display:block;width:26px;height:3px;margin:5px 0;background:var(--text);border-radius:2px;transition:.3s}
+.menu-toggle:focus-visible+.burger{outline:3px solid var(--cyan)}
+
+/* ========== 4. BUTTONS ========== */
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font:600 1rem var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-primary{background:var(--grad);color:#04101f}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(34,211,238,.35)}
+.btn-ghost{border-color:var(--cyan);color:var(--cyan);background:transparent}
+.btn-ghost:hover{background:rgba(34,211,238,.12);transform:translateY(-3px)}
+.btn-sm{padding:.5rem 1rem;font-size:.9rem} .btn-lg{padding:1rem 2.2rem;font-size:1.1rem}
+
+/* ========== 5. LAYOUT & CARDS ========== */
+.section{padding:5rem 0}
+.alt{background:rgba(10,17,40,.55)}
+.grid{display:grid;gap:1.4rem}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.wide-2{grid-column:1/-1}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.card{border-radius:var(--r);padding:1.6rem;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.card.wide{max-width:860px}
+.quote{margin:0;font-size:1.15rem;border-left:4px solid var(--purple)}
+address{font-style:normal}
+
+/* placeholders */
+.ph{display:grid;place-items:center;color:var(--muted);font-weight:600;text-align:center;
+  background:repeating-linear-gradient(45deg,rgba(59,130,246,.15) 0 12px,rgba(139,92,246,.15) 12px 24px);border:1px dashed var(--line)}
+.ph-img{aspect-ratio:16/9;border-radius:12px;margin-bottom:1rem}
+.ph-round{width:220px;aspect-ratio:1;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--cyan)}
+
+/* tags and levels */
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.tags li{padding:.2rem .8rem;border-radius:999px;font-size:.9rem;background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.45)}
+.tags.big li{font-size:1.05rem;padding:.5rem 1.2rem}
+.skills .card{text-align:center}
+.lvl{display:inline-block;padding:.15rem .8rem;border-radius:999px;font-size:.85rem;font-weight:700;color:#04101f}
+.l0{background:var(--purple);color:#fff} .l1{background:var(--cyan)} .l2{background:#4ade80}
+.status{color:var(--cyan);font-size:.9rem;font-weight:600}
+
+/* timeline & steps */
+.timeline{display:grid;gap:1.2rem;border-left:3px solid var(--purple);padding-left:1.4rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+
+/* ========== 6. HERO ========== */
+.hero{padding:5rem 0 4rem;min-height:85vh;display:flex;align-items:center}
+.hero-in{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);background:var(--grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s ease both,shine 6s linear infinite}
+.headline{font-size:1.25rem;font-weight:600}
+.chip{display:inline-block;padding:.3rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.9rem;color:var(--muted)}
+.avatar{margin:0;padding:2rem;border-radius:28px;text-align:center;animation:float 6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* ========== 6b. ANIMATIONS (background, headings, photo) ========== */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+.o1{width:420px;height:420px;background:var(--blue);top:-80px;left:-100px;animation:drift1 18s ease-in-out infinite alternate}
+.o2{width:360px;height:360px;background:var(--purple);top:35%;right:-120px;animation:drift2 22s ease-in-out infinite alternate}
+.o3{width:300px;height:300px;background:var(--cyan);bottom:-100px;left:30%;opacity:.3;animation:drift3 20s ease-in-out infinite alternate}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%);animation:gridmove 12s linear infinite}
+@keyframes drift1{to{transform:translate(260px,180px) scale(1.2)}}
+@keyframes drift2{to{transform:translate(-300px,-120px) scale(1.15)}}
+@keyframes drift3{to{transform:translate(-220px,-160px) scale(1.3)}}
+@keyframes gridmove{to{background-position:56px 56px}}
+@keyframes shine{to{background-position:-250% 0}}
+/* animated section headings: moving gradient text + growing underline */
+h2{display:inline-block;background:var(--grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;position:relative;padding-bottom:.4rem}
+h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:60%;border-radius:3px;background:var(--grad);animation:underline 3s ease-in-out infinite alternate}
+@keyframes underline{from{width:25%}to{width:100%}}
+.center h2{display:inline-block}
+/* profile photo with rotating gradient ring */
+.ring{width:240px;aspect-ratio:1;margin:0 auto 1rem;padding:5px;border-radius:50%;background:conic-gradient(var(--blue),var(--cyan),var(--purple),var(--blue));animation:spin 8s linear infinite;position:relative}
+.photo{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--bg);animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ========== 7. FORM ========== */
+.form label{display:block;margin:.6rem 0 .25rem;font-weight:600}
+.form input,.form textarea{width:100%;padding:.75rem 1rem;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:inherit}
+.form input:focus,.form textarea:focus{border-color:var(--cyan);outline:2px solid var(--cyan)}
+.form .btn{margin-top:1rem}
+
+/* ========== 8. FOOTER ========== */
+.footer{border-top:1px solid var(--line);background:#030510;padding:2.5rem 0}
+.foot-in{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
+.fname{font-weight:700;margin:0}
+.flinks{display:flex;flex-wrap:wrap;gap:1rem}
+.flinks a{text-decoration:none}.flinks a:hover{text-decoration:underline}
+
+/* ========== 9. RESPONSIVE ========== */
+@media (max-width:1024px){ /* laptop / small desktop */
+  .g4{grid-template-columns:repeat(3,1fr)} .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){ /* tablet: CSS-only hamburger menu */
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:1rem 4%;background:rgba(5,8,22,.97);border-bottom:1px solid var(--line)}
+  .menu a{padding:.8rem;font-size:1rem}
+  .menu-toggle:checked~nav .menu{display:flex}
+  .menu-toggle:checked+.burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .menu-toggle:checked+.burger span:nth-child(2){opacity:0}
+  .menu-toggle:checked+.burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .hero-in,.g3,.g2{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .hero{min-height:auto}
+}
+@media (max-width:480px){ /* Android / iPhone */
+  body{font-size:1rem}
+  .section{padding:3.5rem 0}
+  .g4,.steps{grid-template-columns:1fr 1fr}
+  .btn{width:100%;text-align:center}
+  .ring{width:190px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
